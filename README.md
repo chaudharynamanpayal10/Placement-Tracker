@@ -1,204 +1,243 @@
 # Placement Tracker – Smart College Placement Management System
 
-A full-stack MERN (MongoDB, Express.js, React, Node.js) campus recruitment and placement management platform built for students, Placement Officers (TPO), and Super Administrators.
+A full-stack MERN application designed to simplify and manage the college placement process by providing separate access for students, placement officers (TPO), and administrators.
 
----
+## 🌐 Live Deployment
 
-## Tech Stack
+| Component | URL |
+|---|---|
+| **Live Frontend** | https://placement-tracker-frontend-be9c.onrender.com/ |
+| **Backend Server** | https://placement-tracker-backend-thl7.onrender.com |
+| **Student Profile** | https://placement-tracker-frontend-be9c.onrender.com/student/profile |
+| **Backend Health Check** | https://placement-tracker-backend-thl7.onrender.com/api/health |
+| **GitHub Repository** | https://github.com/chaudharynamanpayal10/Placement-Tracker |
 
-- **Frontend:** React 18, Vite, Tailwind CSS, React Router DOM, Axios, Lucide React Icons, Recharts
-- **Backend:** Node.js, Express.js, JWT (`jsonwebtoken`), `bcryptjs`, Multer, Express Validator, Helmet, CORS, Express Rate Limit
-- **Database:** MongoDB & Mongoose ODM
-- **Deployment Ready:** Vercel (Frontend), Render (Backend), MongoDB Atlas (Database)
+## 📌 Project Overview
 
----
+Placement Tracker is a web-based placement management system developed to make the campus recruitment process more organized and accessible.
 
-## Key Features
+The application provides role-based access to different users and helps manage student information, placement activities, and recruitment-related operations through a centralized platform.
 
-### 1. Role-Based Access Control (`student`, `officer`, `super_admin`)
-- **Student Portal:** Personalized dashboard, academic & technical profile management, private PDF resume upload/download, automatic drive eligibility checker with exact rejection reasons, one-click drive applications, timestamped visual application status timeline, placement announcements, in-app notifications, password change.
-- **Placement Officer (TPO) Portal:** Dynamic analytics dashboard (6 live KPIs + 5 Recharts charts), Company Directory CRUD, Placement Drive CRUD, Student Directory with branch/CGPA/placed filters & CSV export, Application Management with status updates & remarks, Announcement broadcasting, secure student resume access.
-- **Super Admin Portal:** System-wide analytics, Placement Officer & user management, College Department/Branch management, System Settings control, and Administrative Activity Audit Logs.
+## 🚀 Technology Stack
 
-### 2. Security & Integrity
-- Passwords hashed with `bcryptjs` (salt rounds: 12) and never returned in API responses.
-- Authoritative backend eligibility re-verification on every `POST /api/applications/:driveId` request (blocks below-cutoff CGPA, ineligible branches, excess backlogs, expired deadlines, and duplicate applications).
-- Private PDF resume storage (`backend/uploads/resumes/`) validated by MIME type, `.pdf` extension, file size limit, and `%PDF-` magic-byte header—never exposed over unauthenticated public URLs.
-- Rate-limited `/api/auth/*` endpoints, `helmet` security headers, strict `cors`, and centralized error handling.
+**Frontend**
+- React.js
+- Vite
+- HTML5
+- CSS3
+- JavaScript
 
----
+**Backend**
+- Node.js
+- Express.js
+- REST APIs
 
-## Project Structure
+**Database**
+- MongoDB Atlas
+- Mongoose
+
+**Authentication & Security**
+- JSON Web Token (JWT)
+- bcryptjs password hashing
+- Role-based access control
+- Protected API routes
+
+**Deployment**
+- Render (Frontend and Backend)
+- MongoDB Atlas (Database)
+- GitHub (Version Control)
+
+## 👥 User Roles and Login Credentials
+
+The application supports three user roles:
+
+### 1. Super Admin
+
+**Login Details**
+
+- Email: `admin@placementtracker.demo`
+- Password: Admin123@
+
+**Responsibilities**
+- Access the administrator dashboard.
+- Manage system-level operations.
+- Oversee placement management activities.
+
+### 2. Placement Officer (TPO)
+
+**Login Details**
+
+- Email: `tpo@placement.demo`
+- Password: Officer123@
+
+**Responsibilities**
+- Manage placement-related activities.
+- Coordinate recruitment operations.
+- Monitor student placement information.
+
+### 3. Student
+
+**Login Details**
+
+- Email: `student@placementtracker.demo`
+- Password: `Student@1234`
+
+**Responsibilities**
+- Register and log in to the platform.
+- Access the student dashboard.
+- View and manage their placement profile.
+- Access placement-related information.
+
+**Note:** The above accounts should be verified on the deployed application before submission. Use dedicated demo accounts and do not publish personal or production-critical passwords in a public repository. If credentials are required by your evaluator, share them through the institution's approved private submission channel.
+
+## ✨ Key Features
+
+- Role-based authentication for Super Admin, TPO, and Students.
+- Secure login and password hashing.
+- Protected routes and API endpoints.
+- Student registration and profile management.
+- Centralized placement management.
+- Separate access according to user roles.
+- MongoDB Atlas database integration.
+- Cloud deployment using Render.
+
+## 🏗️ Project Structure
 
 ```text
-placement-tracker/
+Placement-Tracker/
+│
 ├── frontend/
+│   ├── public/
 │   ├── src/
-│   │   ├── components/      # common/, charts/
-│   │   ├── context/         # AuthContext, ToastContext, ThemeContext
-│   │   ├── hooks/           # useDebounce
-│   │   ├── layouts/         # PublicLayout, DashboardLayout
-│   │   ├── pages/           # public/, student/, admin/, superadmin/
-│   │   ├── services/        # Axios API client & domain modules
-│   │   ├── utils/           # constants, formatters, validators
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── vercel.json
-│   ├── .env.example
-│   └── package.json
+│   ├── package.json
+│   └── vite.config.js
+│
 ├── backend/
-│   ├── config/              # env.js, db.js
+│   ├── config/
 │   ├── controllers/
-│   ├── middleware/          # auth, validate, rateLimit, upload, error
-│   ├── models/              # User, StudentProfile, Company, PlacementDrive, Application, Notification, Announcement, Department, ActivityLog, SystemSetting
+│   ├── middleware/
+│   ├── models/
 │   ├── routes/
-│   ├── services/            # eligibility, notification, audit, storage, csv
-│   ├── tests/               # api.test.js (Node test runner)
-│   ├── uploads/             # resumes/ (private), logos/
-│   ├── utils/               # ApiError, asyncHandler, seed.js
-│   ├── app.js
-│   ├── server.js
-│   ├── render.yaml
-│   ├── .env.example
-│   └── package.json
-├── .env.example
+│   ├── scripts/
+│   ├── package.json
+│   └── server.js
+│
 ├── .gitignore
 └── README.md
 ```
 
----
+## ⚙️ Local Installation and Setup
 
-## Local Development Setup
+### Prerequisites
 
-### 1. Configure Environment Variables
+- Node.js and npm
+- MongoDB database
+- Git
 
-**Backend (`backend/.env`):**
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/chaudharynamanpayal10/Placement-Tracker.git
+```
+
+```bash
+cd Placement-Tracker
+```
+
+### 2. Backend Setup
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside the `backend` folder:
+
 ```env
 PORT=5000
 NODE_ENV=development
-MONGODB_URI=mongodb://127.0.0.1:27017/placement-tracker
-USE_IN_MEMORY_DB=false
-JWT_SECRET=replace_with_a_long_random_secret_key
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
 JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
-MAX_RESUME_SIZE_MB=5
 ```
-> **Quick Local Demo Mode (No MongoDB Installed):** Set `USE_IN_MEMORY_DB=true` in `backend/.env` to boot an in-memory MongoDB instance pre-seeded with realistic demo data.
 
-**Frontend (`frontend/.env`):**
+Run the backend using the development or start script defined in `backend/package.json`.
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env` file inside the `frontend` folder:
+
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-### 2. Install Dependencies & Seed Database
-
-*(On Windows PowerShell, use `npm.cmd` if script execution policy restricts `npm.ps1`.)*
+Start the frontend using the Vite development script:
 
 ```bash
-# Backend
-cd backend
-npm install
-npm run seed
-npm run dev
-
-# Frontend (in a new terminal)
-cd frontend
-npm install
 npm run dev
 ```
 
-Frontend runs at `http://localhost:5173` and Backend API at `http://localhost:5000/api`.
+The frontend will generally be available at:
 
----
-
-## Demo Accounts (Local Development Only)
-
-After running `npm run seed` (or starting with `USE_IN_MEMORY_DB=true`):
-
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Student** | `student@placementtracker.demo` | `Student@1234` |
-| **Placement Officer (TPO)** | `officer@placementtracker.demo` | `Officer@1234` |
-| **Super Admin** | `superadmin@placementtracker.demo` | `Admin@1234` |
-
-*(Change or remove seeded accounts before deploying to production.)*
-
----
-
-## API Documentation Summary
-
-- **Auth (`/api/auth`)**
-  - `POST /register` — Register a student account
-  - `POST /login` — Authenticate and receive JWT
-  - `GET /me` — Current user & profile *(Authenticated)*
-  - `POST /logout` — Logout acknowledgement *(Authenticated)*
-  - `PATCH /change-password` — Update password *(Authenticated)*
-- **Students (`/api/students`)**
-  - `GET /profile`, `PUT /profile` — View/update student profile *(Student)*
-  - `POST /resume` — Upload/replace PDF resume *(Student)*
-  - `GET /resume/:studentId` — Authorized PDF stream *(Owner Student / Officer / Super Admin)*
-  - `GET /dashboard` — Student KPIs & eligible drives *(Student)*
-  - `GET /`, `GET /export/csv`, `PATCH /:studentId/status` — Directory, CSV export, account status *(Officer / Super Admin)*
-- **Companies (`/api/companies`)**
-  - `GET /`, `GET /:id` — Directory & company details *(Authenticated)*
-  - `POST /`, `PUT /:id`, `DELETE /:id` — Company CRUD *(Officer / Super Admin)*
-- **Placement Drives (`/api/drives`)**
-  - `GET /`, `GET /:id` — Drives list & details *(Authenticated)*
-  - `GET /:id/eligibility` — Server-side eligibility evaluation *(Student)*
-  - `POST /`, `PUT /:id`, `DELETE /:id` — Drive CRUD *(Officer / Super Admin)*
-- **Applications (`/api/applications`)**
-  - `POST /:driveId` — Apply to drive after backend eligibility check *(Student)*
-  - `GET /my-applications` — Student application history & timeline *(Student)*
-  - `GET /`, `PATCH /:id/status` — Manage applications & update status *(Officer / Super Admin)*
-- **Notifications & Announcements**
-  - `GET /api/notifications`, `PATCH /api/notifications/:id/read`, `PATCH /api/notifications/read-all`
-  - `GET /api/announcements`, `POST /api/announcements`, `DELETE /api/announcements/:id`
-- **Analytics (`/api/analytics`)** *(Officer / Super Admin)*
-  - `GET /overview`, `GET /department-wise`, `GET /company-wise`
-- **Super Admin (`/api/admin`)** *(Super Admin)*
-  - `GET /users`, `POST /users/officer`, `PATCH /users/:id/status`, `DELETE /users/:id`
-  - `GET/POST /departments`, `PUT/DELETE /departments/:id`
-  - `GET/PUT /settings`, `GET /activity-logs`
-
----
-
-## Automated Testing
-
-```bash
-# Backend end-to-end REST API integration tests (7 suites)
-cd backend
-npm test
-
-# Frontend production build verification
-cd frontend
-npm run build
+```text
+http://localhost:5173
 ```
 
+## ☁️ Deployment Configuration
+
+The application is deployed using the following services:
+
+**Frontend – Render**
+- Service type: Static Site
+- Root directory: `frontend`
+- Build command: `npm install && npm run build`
+- Publish directory: `dist`
+- Environment variable:
+
+```env
+VITE_API_URL=https://placement-tracker-backend-thl7.onrender.com/api
+```
+
+**Backend – Render**
+- Service type: Web Service
+- Root directory: `backend`
+- Configure the required environment variables in the Render dashboard.
+
+**Database – MongoDB Atlas**
+- Cloud-hosted MongoDB database.
+- Connection configured through `MONGODB_URI`.
+
+## 🔐 Security Notes
+
+- Passwords are stored using bcrypt hashing.
+- JWT is used for authentication.
+- Protected routes restrict unauthorized access.
+- Environment variables are used for sensitive configuration.
+- Never commit `.env` files, database credentials, or JWT secrets to GitHub.
+
+## 👨‍💻 Project Team
+
+**Developed by:**
+- Naman Payal
+- Nikunj Sharma
+
+**Institution:** ABES Engineering College, Ghaziabad
+
+## 📄 Project Links
+
+- GitHub: https://github.com/chaudharynamanpayal10/Placement-Tracker
+- Live Application: https://placement-tracker-frontend-be9c.onrender.com/
+
 ---
 
-## Deployment Guide
+**Placement Tracker – Smart College Placement Management System**
 
-### 1. MongoDB Atlas Setup
-1. Create a free M0 cluster on [MongoDB Atlas](https://www.mongodb.com/atlas).
-2. Create a database user with read/write access and whitelist Render's outbound IPs (or `0.0.0.0/0` with strong credentials).
-3. Copy the connection string (`mongodb+srv://<user>:<password>@cluster.mongodb.net/placement-tracker`).
-
-### 2. Backend Deployment on Render
-1. Push this repository to GitHub.
-2. Create a new **Web Service** on Render pointing to the `backend/` root directory (or use `backend/render.yaml`).
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-3. Set environment variables in Render:
-   - `NODE_ENV=production`
-   - `MONGODB_URI=<your-atlas-connection-string>`
-   - `JWT_SECRET=<strong-random-64-char-secret>`
-   - `CLIENT_URL=<your-vercel-frontend-url>`
-   - `USE_IN_MEMORY_DB=false`
-4. Verify `GET https://<your-render-url>/api/health` returns `{"success":true,"status":"ok"}`.
-
-### 3. Frontend Deployment on Vercel
-1. Import the GitHub repository in Vercel and set the **Root Directory** to `frontend`.
-2. Vercel auto-detects Vite (`npm run build`, output `dist/`), and `frontend/vercel.json` handles SPA client-side routing.
-3. Add environment variable:
-   - `VITE_API_URL=https://<your-render-url>/api`
-4. Deploy and update Render's `CLIENT_URL` to your live Vercel domain.
+*Making campus placement management simpler, smarter, and more organized.*
